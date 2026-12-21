@@ -296,13 +296,19 @@ body {
     margin-top: 24px;
 }
 
-.section h2 {
+.section h2,
+.games-dropdown > summary {
     margin: 0 0 10px;
     font-size: 0.82rem;
     letter-spacing: 0.05em;
     text-transform: lowercase;
     font-weight: 600;
     color: var(--text);
+}
+
+.games-dropdown > summary {
+    margin-bottom: 0;
+    cursor: pointer;
 }
 
 .project-list {

@@ -56,6 +56,25 @@ const projects = [
     },
 ]
 
+const games = [
+    {
+        name: "Rift Volley",
+        url: "./games/rift-volley/index.html",
+        info: {
+            en: "Send the ball through portals and beat the other paddle to seven.",
+            zh: "利用传送门把球打过对手的球拍，先拿七分就赢。",
+        },
+    },
+    {
+        name: "Load Bearing",
+        url: "./games/load-bearing/index.html",
+        info: {
+            en: "Knock blocks out of a wooden tower without bringing it down.",
+            zh: "从木塔中打出积木，同时让整座塔保持站立。",
+        },
+    },
+]
+
 const content = {
     en: {
         role: "Software / Systems Engineer",
@@ -64,6 +83,7 @@ const content = {
         focusLead: "currently exploring",
         focusItems: ["ethereum", "tracing", "LLM tooling"],
         projectsTitle: "Projects",
+        gamesTitle: "Games",
         siteLabel: "site",
         profileLabel: "Switch profile image",
         themeLabel: "Toggle dark mode",
@@ -75,6 +95,7 @@ const content = {
         focusLead: "正在探索",
         focusItems: ["以太坊", "分布式追踪", "AI 说了算"],
         projectsTitle: "项目",
+        gamesTitle: "游戏",
         siteLabel: "网站",
         profileLabel: "切换头像",
         themeLabel: "切换深色模式",
@@ -148,6 +169,10 @@ function App() {
                         siteLabel={content[language].siteLabel}
                     />
                 </section>
+                <details className="section games-dropdown">
+                    <summary>{content[language].gamesTitle}</summary>
+                    <ProjectsList projects={games} language={language} />
+                </details>
                 <section
                     className="section focus-section"
                     aria-label={content[language].focusTitle}
