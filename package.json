@@ -24,7 +24,7 @@
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -b master -d build",
-    "ipfs": "change homepage to './', build, then pin to ipfs"
+    "ipfs": "npm run build && ipfs add --recursive --quieter --pin build"
   },
   "browserslist": {
     "production": [
