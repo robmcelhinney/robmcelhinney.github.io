@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="Two paddles. Two linked portals. A neon arcade game for one or two players.">
+  <title>Rift Volley · Portal Pong</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="cabinet">
+    <header class="header">
+      <div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i></span><span>RIFT<span class="thin">//</span>VOLLEY</span></div>
+      <div class="toolbar">
+        <button id="view" class="tool" type="button" aria-pressed="false" aria-label="Switch to 3D view"><span aria-hidden="true" class="view-icon"></span><span id="view-label">2D VIEW</span></button>
+        <button id="sound" class="tool" type="button" aria-pressed="false" aria-label="Turn sound on"><span id="sound-icon" aria-hidden="true">◖×</span><span id="sound-label">SFX OFF</span></button>
+      </div>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="competitor aqua"><span class="team-dot"></span><div><span class="player-name">CYAN</span><span class="player-type">PLAYER 1</span></div></div>
+      <div class="score"><span id="score1" class="aqua">0</span><div class="score-mid"><span class="score-dash" aria-hidden="true">—</span><span>FIRST TO 7</span></div><span id="score2" class="amber">0</span></div>
+      <div class="competitor amber"><div><span class="player-name">AMBER</span><span class="player-type" id="opponent">CPU</span></div><span class="team-dot"></span></div>
+    </section>
+
+    <section class="arena" id="arena" aria-label="Rift Volley game court">
+      <canvas id="court" aria-label="Cyan and amber paddles and portals"></canvas>
+      <div class="arena-label left"><span></span> CYAN</div><div class="arena-label right">AMBER <span></span></div>
+      <div id="overlay" class="overlay">
+        <div class="overlay-content">
+          <div id="kicker" class="kicker"><span></span> PORTAL PONG <span></span></div>
+          <h1 id="title"><span>RIFT</span><em>VOLLEY</em></h1>
+          <p id="subtitle">Two paddles. Two portals. One ball.</p>
+          <div class="menu" id="menu">
+            <button class="start" id="start" type="button">PLAY SOLO <b aria-hidden="true">↗</b></button>
+            <button class="duo" id="duo" type="button">2 PLAYERS</button>
+          </div>
+          <div class="menu-hint" id="menu-hint">LOCAL MULTIPLAYER · SHARED SCREEN</div>
+        </div>
+      </div>
+      <div id="announcement" class="announcement" aria-live="polite"></div>
+      <span class="corner top-left"></span><span class="corner top-right"></span><span class="corner bottom-left"></span><span class="corner bottom-right"></span>
+    </section>
+
+    <section class="telemetry" aria-label="Match status">
+      <span class="live"><i></i> PORTALS LIVE</span>
+      <div class="stats"><span>RALLY <b id="rally">00</b></span><span>WARPS <b id="warps">00</b></span></div>
+      <button class="text-button" type="button" id="pause" disabled>PAUSE <kbd>ESC</kbd></button>
+    </section>
+
+    <section class="controls" aria-label="Game controls">
+      <div class="control cyan-control"><span class="control-name aqua">CYAN</span><span class="desktop-keys"><kbd>W</kbd> <kbd>S</kbd> PADDLE</span><span class="desktop-keys solo-keys"><kbd>↑</kbd> <kbd>↓</kbd> PORTAL</span><span class="desktop-keys duo-keys"><kbd>Q</kbd> <kbd>E</kbd> PORTAL</span><span class="touch-keys">DRAG LEFT FOR PADDLE<br>DRAG RIGHT FOR PORTAL</span></div>
+      <button class="text-button help" id="help" type="button">HOW TO PLAY <b aria-hidden="true">?</b></button>
+      <div class="control amber-control"><span class="desktop-keys"><kbd>↑</kbd> <kbd>↓</kbd> PADDLE</span><span class="desktop-keys"><kbd>←</kbd> <kbd>→</kbd> PORTAL</span><span class="touch-keys">OUTSIDE FOR PADDLE<br>INSIDE FOR PORTAL</span><span class="control-name amber">AMBER</span></div>
+    </section>
+  </main>
+
+  <dialog id="instructions">
+    <button class="close tool" id="close-help" type="button" aria-label="Close instructions">×</button>
+    <div class="kicker">THE RULES</div>
+    <h2>PLAY THE RIFT.</h2>
+    <p>First to 7 wins. Get the ball past the other paddle to score.</p>
+    <p>Your portal slides up and down its rail, and both portals are always live. A ball entering either one comes out of the other, a little faster and travelling toward the goal behind it.</p>
+    <p><strong>Try this.</strong> Slide your portal into an incoming shot to turn it into a counterattack. If the ball is about to enter the other portal, pull yours into line with your paddle so you can return the warp.</p>
+    <div class="method"><strong>Keyboard</strong><span>Solo: <kbd>W</kbd> <kbd>S</kbd> paddle, <kbd>↑</kbd> <kbd>↓</kbd> portal.<br>2 players: Cyan uses <kbd>W</kbd> <kbd>S</kbd> for the paddle and <kbd>Q</kbd> <kbd>E</kbd> for the portal. Amber uses <kbd>↑</kbd> <kbd>↓</kbd> for the paddle and <kbd>←</kbd> <kbd>→</kbd> for the portal.</span></div>
+    <div class="method"><strong>Touch / mouse</strong><span>Solo: drag either half of the court. Left moves your paddle, right moves your portal. In 2-player mode, each half has an outside paddle lane and an inside portal lane. Two touch players can drag at once.</span></div>
+  </dialog>
+</body>
+</html>
